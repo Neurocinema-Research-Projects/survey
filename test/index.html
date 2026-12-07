@@ -8,12 +8,15 @@
 <body style="font-family: sans-serif; text-align: center; margin-top: 20vh;">
 <p>Survey: How Cinematic Experiences Affect Viewers</p>
 <script>
-var A = "a.html";
-var B = "b.html";
+var A = "a.html?mode=test";
+var B = "b.html?mode=test";
 var LOG = "https://script.google.com/macros/s/AKfycbxGqLDBrQx3zbqhpxrFCjtpFwq62sOX-wXRyDYp1YPiYgkz3Ugg-zFSjJxc1irxhimIAg/exec";
 var version = Math.random() < 0.5 ? "A" : "B";
-function go() { location.replace(version === "A" ? A : B); }
-fetch(LOG, { method: "POST", mode: "no-cors", body: JSON.stringify({ version: version, userAgent: navigator.userAgent, params: "mode=test" }) }).then(go, go);
+var id = crypto.randomUUID().slice(0, 8);
+var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+var params = "participant=" + id + "&location=" + encodeURIComponent(tz);
+function go() { location.replace((version === "A" ? A : B) + "&" + params); }
+fetch(LOG, { method: "POST", mode: "no-cors", body: JSON.stringify({ version: version, userAgent: navigator.userAgent, params: "mode=test&" + params, timezone: tz }) }).then(go, go);
 setTimeout(go, 2500);
 </script>
 </body>
