@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Test: version B</title>
+<style>body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f6f6f4;color:#222;text-align:center}h1{font-size:8rem;margin:0;color:#a31f34}button{font-size:1rem;padding:.6rem 1.2rem;margin-top:1rem;cursor:pointer}p{color:#555}</style></head>
+<body><h1>B</h1><p>Test page: you were assigned to version B.</p>
+<p id="q"></p>
+<button onclick="try{localStorage.removeItem('neurocinema_version_TEST')}catch(e){};location.href='./'">Reset assignment and try again</button>
+<script>document.getElementById('q').textContent = location.search ? 'URL params passed on: ' + location.search.slice(1) : '';</script>
+</body></html>
