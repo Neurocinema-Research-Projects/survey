@@ -1,3 +1,4 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>A</title></head>
-<body style="font-family: sans-serif; text-align: center; margin-top: 20vh;"><h1 style="font-size: 8rem;">A</h1><a href="./" style="color: #000;">Try again</a></body></html>
+<body style="font-family: sans-serif; text-align: center; margin-top: 20vh;"><h1 style="font-size: 8rem;">A</h1><p id="p"></p><a href="./" style="color: #000;">Try again</a>
+<script>document.getElementById("p").textContent = decodeURIComponent(location.search.slice(1));</script></body></html>
