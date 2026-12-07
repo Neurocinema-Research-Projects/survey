@@ -12,8 +12,11 @@ var A = "https://run.pavlovia.org/pavlovia/survey-2024.2.0/?surveyId=cdae2028-21
 var B = "https://run.pavlovia.org/pavlovia/survey-2024.2.0/?surveyId=09386f02-6d96-46b3-b2d5-42d8d188b8c3";
 var LOG = "https://script.google.com/macros/s/AKfycbxGqLDBrQx3zbqhpxrFCjtpFwq62sOX-wXRyDYp1YPiYgkz3Ugg-zFSjJxc1irxhimIAg/exec";
 var version = Math.random() < 0.5 ? "A" : "B";
-function go() { location.replace(version === "A" ? A : B); }
-fetch(LOG, { method: "POST", mode: "no-cors", body: JSON.stringify({ version: version, userAgent: navigator.userAgent }) }).then(go, go);
+var id = crypto.randomUUID().slice(0, 8);
+var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+var params = "participant=" + id + "&location=" + encodeURIComponent(tz);
+function go() { location.replace((version === "A" ? A : B) + "&" + params); }
+fetch(LOG, { method: "POST", mode: "no-cors", body: JSON.stringify({ version: version, userAgent: navigator.userAgent, params: params, timezone: tz }) }).then(go, go);
 setTimeout(go, 2500);
 </script>
 </body>
