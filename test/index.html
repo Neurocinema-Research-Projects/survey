@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Survey: How Cinematic Experiences Affect Viewers</title>
 </head>
-<body style="font-family: sans-serif; text-align: center; margin-top: 20vh;">
-<p>Survey: How Cinematic Experiences Affect Viewers</p>
+<body style="font-family: sans-serif; text-align: center; margin: 0; padding: 30vh 20px 0; background: #fff; color: #000;">
+<p style="font-size: 1.2rem;">Survey: How Cinematic Experiences Affect Viewers</p>
+<a id="go" href="#" style="display: block; max-width: 360px; margin: 24px auto 0; padding: 16px; font-size: 1.1rem; color: #fff; background: #000; border-radius: 8px; text-decoration: none;">Continue to survey</a>
 <script>
 var A = "a.html?mode=test";
 var B = "b.html?mode=test";
 var LOG = "https://script.google.com/macros/s/AKfycbxGqLDBrQx3zbqhpxrFCjtpFwq62sOX-wXRyDYp1YPiYgkz3Ugg-zFSjJxc1irxhimIAg/exec";
 var version = Math.random() < 0.5 ? "A" : "B";
-var id = crypto.randomUUID().slice(0, 8);
-var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+var id = (Math.random().toString(16) + "00000000").slice(2, 10);
+var tz = "";
+try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
 var params = "participant=" + id + "&location=" + encodeURIComponent(tz);
-function go() { location.replace((version === "A" ? A : B) + "&" + params); }
-fetch(LOG, { method: "POST", mode: "no-cors", body: JSON.stringify({ version: version, userAgent: navigator.userAgent, params: "mode=test&" + params, timezone: tz }) }).then(go, go);
-setTimeout(go, 2500);
+var url = (version === "A" ? A : B) + "&" + params;
+document.getElementById("go").href = url;
+function go() { location.href = url; }
+try { navigator.sendBeacon(LOG, JSON.stringify({ version: version, userAgent: navigator.userAgent, params: "mode=test&" + params, timezone: tz })); } catch (e) {}
+setTimeout(go, 500);
 </script>
 </body>
 </html>
