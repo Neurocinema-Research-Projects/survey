@@ -8,6 +8,7 @@
 <body style="font-family: sans-serif; text-align: center; margin: 0; padding: 30vh 20px 0; background: #fff; color: #000;">
 <p style="font-size: 1.2rem;">Survey: How Cinematic Experiences Affect Viewers</p>
 <a id="go" href="#" style="display: block; max-width: 360px; margin: 24px auto 0; padding: 16px; font-size: 1.1rem; color: #fff; background: #000; border-radius: 8px; text-decoration: none;">Continue to survey</a>
+<p id="ps" style="display: none; max-width: 360px; margin: 24px auto 0; font-size: 0.95rem;">P.S: This survey contains Karma to get free survey responses at SurveySwap.io</p>
 <script>
 var A = "https://run.pavlovia.org/pavlovia/survey-2024.2.0/?surveyId=cdae2028-21b6-4398-bba6-5c1610acb983";
 var B = "https://run.pavlovia.org/pavlovia/survey-2024.2.0/?surveyId=09386f02-6d96-46b3-b2d5-42d8d188b8c3";
@@ -16,6 +17,7 @@ var version = Math.random() < 0.5 ? "A" : "B";
 var id = (Math.random().toString(16) + "00000000").slice(2, 10);
 var src = (new URLSearchParams(location.search).get("src") || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 if (src) id += "-" + src;
+if (src === "surveyswap") document.getElementById("ps").style.display = "block";
 var tz = "";
 try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
 var params = "participant=" + id + "&location=" + encodeURIComponent(tz);
@@ -23,7 +25,7 @@ var url = (version === "A" ? A : B) + "&" + params;
 document.getElementById("go").href = url;
 function go() { location.href = url; }
 try { navigator.sendBeacon(LOG, JSON.stringify({ version: version, userAgent: navigator.userAgent, params: params, timezone: tz })); } catch (e) {}
-setTimeout(go, 500);
+if (!/[?&]pause=1/.test(location.search)) setTimeout(go, 500);
 </script>
 </body>
 </html>
